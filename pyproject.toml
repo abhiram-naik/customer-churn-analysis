@@ -1,0 +1,9 @@
+[project]
+name = "customer-churn-analysis"
+version = "1.0.0"
+description = "Customer churn analysis: Python + SQL (DuckDB) + logistic regression + Power BI on the IBM Telco Customer Churn sample"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

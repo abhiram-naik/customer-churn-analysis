@@ -1,0 +1,4 @@
+contract,customers,churned_customers,churn_rate_pct,customer_share_pct,churner_share_pct,churned_monthly_revenue
+Month-to-month,3875,1655,42.71,55.02,88.55,120847.1
+One year,1473,166,11.27,20.91,8.88,14118.45
+Two year,1695,48,2.83,24.07,2.57,4165.3

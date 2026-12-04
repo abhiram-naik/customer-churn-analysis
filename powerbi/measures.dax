@@ -1,0 +1,55 @@
+// Customer Churn: DAX measures. Create a table called _Measures (Home > Enter data) and add
+// each measure with Modeling > New measure. Tables: customers, customer_scores.
+
+Customers = COUNTROWS ( customers )
+
+Churned Customers = CALCULATE ( [Customers], customers[churned] = 1 )
+
+Active Customers = CALCULATE ( [Customers], customers[churned] = 0 )
+
+Churn Rate % = DIVIDE ( [Churned Customers], [Customers] )
+
+Monthly Revenue = SUM ( customers[monthly_charges] )
+
+Churned Monthly Revenue = CALCULATE ( [Monthly Revenue], customers[churned] = 1 )
+
+Revenue Churn % = DIVIDE ( [Churned Monthly Revenue], [Monthly Revenue] )
+
+Avg Monthly Charges = AVERAGE ( customers[monthly_charges] )
+
+Avg Tenure (months) = AVERAGE ( customers[tenure_months] )
+
+// Share of all churners that sit in the current filter context (e.g. one contract type)
+Churner Share % =
+DIVIDE ( [Churned Customers], CALCULATE ( [Churned Customers], ALL ( customers ) ) )
+
+// Share of all lost monthly revenue in the current filter context
+Lost Revenue Share % =
+DIVIDE ( [Churned Monthly Revenue], CALCULATE ( [Churned Monthly Revenue], ALL ( customers ) ) )
+
+// Churn rate compared with the whole customer base (1.0 = average)
+Churn Lift vs Average =
+DIVIDE ( [Churn Rate %], CALCULATE ( [Churn Rate %], ALL ( customers ) ) )
+
+// ---------- Model / risk measures (use customer_scores) ----------
+
+Avg Predicted Risk % = AVERAGE ( customer_scores[churn_probability] )
+
+High Risk Active Customers =
+CALCULATE ( [Active Customers], customer_scores[risk_decile] <= 2 )
+
+High Risk Active Revenue =
+CALCULATE ( [Monthly Revenue], customers[churned] = 0, customer_scores[risk_decile] <= 2 )
+
+// Cumulative share of churners captured when contacting customers riskiest-first, up to this decile
+Cumulative Churner Capture % =
+VAR d = MAX ( customer_scores[risk_decile] )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Churned Customers], ALL ( customer_scores ), customer_scores[risk_decile] <= d ),
+        CALCULATE ( [Churned Customers], ALL ( customer_scores ) )
+    )
+
+// Bar colour for conditional formatting: red when churn is above the overall average
+Churn Colour =
+IF ( [Churn Rate %] > CALCULATE ( [Churn Rate %], ALL ( customers ) ), "#D6423F", "#257DE0" )

@@ -1,0 +1,4 @@
+contract,internet_service,active_high_risk_customers,monthly_revenue,avg_predicted_risk_pct,avg_tenure_months
+Month-to-month,Fiber optic,422,35970.15,64.8,13.4
+Month-to-month,DSL,41,2034.3,57.4,6.3
+One year,Fiber optic,2,189.25,55.7,9.5

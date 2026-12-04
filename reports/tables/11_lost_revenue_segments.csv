@@ -1,0 +1,19 @@
+rank,contract,internet_service,auto_pay,customers,churn_rate_pct,churned_monthly_revenue,lost_revenue_share_pct,cumulative_share_pct,customer_share_pct
+1,Month-to-month,Fiber optic,No,1508,59.08,76688.75,55.12,55.12,21.41
+2,Month-to-month,Fiber optic,Yes,620,43.71,23793.25,17.1,72.22,8.8
+3,Month-to-month,DSL,No,841,36.27,14068.55,10.11,82.33,11.94
+4,One year,Fiber optic,No,232,25.0,5835.25,4.19,86.53,3.29
+5,One year,Fiber optic,Yes,307,14.98,4736.7,3.4,89.93,4.36
+6,Month-to-month,DSL,Yes,382,23.3,4298.7,3.09,93.02,5.42
+7,Two year,Fiber optic,Yes,316,6.65,2235.35,1.61,94.63,4.49
+8,One year,DSL,Yes,317,8.83,1829.75,1.32,95.94,4.5
+9,Month-to-month,No,No,394,20.3,1602.7,1.15,97.09,5.59
+10,One year,DSL,No,253,9.88,1526.5,1.1,98.19,3.59
+11,Two year,Fiber optic,No,113,8.85,1010.75,0.73,98.92,1.6
+12,Two year,DSL,Yes,461,1.74,574.6,0.41,99.33,6.55
+13,Month-to-month,No,Yes,130,14.62,395.15,0.28,99.62,1.85
+14,Two year,DSL,No,167,2.4,231.1,0.17,99.78,2.37
+15,One year,No,Yes,165,3.03,105.35,0.08,99.86,2.34
+16,One year,No,No,199,2.01,84.9,0.06,99.92,2.83
+17,Two year,No,Yes,368,0.82,69.65,0.05,99.97,5.23
+18,Two year,No,No,270,0.74,43.85,0.03,100.0,3.83

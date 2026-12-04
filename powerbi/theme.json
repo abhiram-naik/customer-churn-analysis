@@ -1,0 +1,30 @@
+{
+  "name": "Customer Churn",
+  "dataColors": ["#257DE0", "#D6423F", "#00B894", "#F2A600", "#6A4CE2", "#EE7FAC", "#008A17", "#B9C2CC"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257DE0",
+  "good": "#008A17",
+  "neutral": "#F2A600",
+  "bad": "#EC4647",
+  "maximum": "#1B5FAD",
+  "center": "#E6E6E6",
+  "minimum": "#EC4647",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#666666" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#191919" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E6E6E6" } }, "radius": 8 }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": { "background": [{ "color": { "solid": { "color": "#F5F6F8" } }, "transparency": 0 }] }
+    }
+  }
+}

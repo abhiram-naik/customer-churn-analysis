@@ -1,0 +1,22 @@
+feature,label,coefficient,odds_ratio
+contract=Month-to-month,Contract: Month-to-month (vs Two year),1.307,3.695
+internet_service=Fiber optic,Internet: Fiber optic (vs DSL),0.954,2.597
+contract=One year,Contract: One year (vs Two year),0.64,1.897
+payment_method=Electronic check,Payment: Electronic check (vs Credit card (automatic)),0.398,1.489
+paperless_billing,Paperless billing: Yes (vs No),0.339,1.403
+multiple_lines,Multiple lines: Yes (vs No),0.308,1.361
+streaming_movies,Streaming movies: Yes (vs No),0.304,1.355
+streaming_tv,Streaming TV: Yes (vs No),0.289,1.335
+senior_citizen,Senior citizen: Yes (vs No),0.217,1.243
+payment_method=Bank transfer (automatic),Payment: Bank transfer (automatic) (vs Credit card (automatic)),0.082,1.086
+payment_method=Mailed check,Payment: Mailed check (vs Credit card (automatic)),0.075,1.078
+device_protection,Device protection: Yes (vs No),0.011,1.011
+partner,Partner: Yes (vs No),-0.003,0.997
+monthly_charges_10,Monthly charges (per extra $10),-0.022,0.978
+online_backup,Online backup: Yes (vs No),-0.1,0.905
+dependents,Dependents: Yes (vs No),-0.167,0.846
+tech_support,Tech support: Yes (vs No),-0.322,0.725
+online_security,Online security: Yes (vs No),-0.349,0.705
+tenure_years,Tenure (per extra year),-0.412,0.662
+phone_service,Phone service: Yes (vs No),-0.439,0.644
+internet_service=No,Internet: No (vs DSL),-0.854,0.426

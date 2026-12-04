@@ -1,0 +1,13 @@
+metric,value
+train_customers,5634.0
+test_customers,1409.0
+test_churn_rate_pct,26.5436
+cv_roc_auc_mean,0.8429
+cv_roc_auc_std,0.0169
+test_roc_auc,0.8421
+test_accuracy,0.7977
+baseline_accuracy_predict_no_churn,0.7346
+test_precision_at_0_5,0.6469
+test_recall_at_0_5,0.5241
+test_f1_at_0_5,0.579
+test_churner_capture_top20pct,0.5027

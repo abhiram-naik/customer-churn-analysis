@@ -1,0 +1,5 @@
+payment_method,auto_pay,customers,churned_customers,churn_rate_pct,churn_rate_month_to_month_pct
+Electronic check,No,2365,1071,45.29,53.73
+Mailed check,No,1612,308,19.11,31.58
+Bank transfer (automatic),Yes,1544,258,16.71,34.13
+Credit card (automatic),Yes,1522,232,15.24,32.78

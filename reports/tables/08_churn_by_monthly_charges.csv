@@ -1,0 +1,5 @@
+monthly_charge_band,min_charges,max_charges,customers,churn_rate_pct,churned_monthly_revenue
+Under $35,18.25,34.95,1731,10.86,4423.05
+$35-70,35.0,69.95,1721,23.65,21726.8
+$70-95,70.0,94.95,2283,37.32,69934.9
+$95+,95.0,118.75,1308,32.26,43046.1

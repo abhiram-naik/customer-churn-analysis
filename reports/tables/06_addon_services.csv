@@ -1,0 +1,7 @@
+service,customers_with,churn_rate_with_pct,customers_without,churn_rate_without_pct,gap_pct_points
+online_security,2019,14.61,3498,41.77,27.16
+tech_support,2044,15.17,3473,41.64,26.47
+online_backup,2429,21.53,3088,39.93,18.4
+device_protection,2422,22.5,3095,39.13,16.63
+streaming_movies,2732,29.94,2785,33.68,3.74
+streaming_tv,2707,30.07,2810,33.52,3.45

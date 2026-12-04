@@ -1,0 +1,4 @@
+internet_service,customers,churned_customers,churn_rate_pct,avg_monthly_charges,churned_monthly_revenue,lost_revenue_share_pct
+Fiber optic,3096,1297,41.89,91.5,114300.05,82.15
+DSL,2421,459,18.96,58.1,22529.2,16.19
+No,1526,113,7.4,21.08,2301.6,1.65
