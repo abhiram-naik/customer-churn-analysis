@@ -72,10 +72,22 @@ by a model that trained on them. Coefficients are associations, not causes.
 
 ## Power BI dashboard
 
-Three pages: Overview, Churn drivers, Risk & retention.
-[`powerbi/DASHBOARD_SPEC.md`](powerbi/DASHBOARD_SPEC.md) has the data model, layout and a check
-table so the dashboard numbers match the Python results;
-[`powerbi/measures.dax`](powerbi/measures.dax) has the DAX measures (churn rate, revenue churn,
+[`powerbi/CustomerChurn.pbix`](powerbi/CustomerChurn.pbix) has three pages built on the two CSVs in
+`data/processed/`. Red bars are above the 26.5% average churn rate, blue bars are at or below it.
+Every number matches `reports/FINDINGS.md` (see the check table in the spec).
+
+**Overview**: who leaves and how much revenue goes with them.
+![Overview page](powerbi/screenshots/01_overview.png)
+
+**Churn drivers**: contract x tenure heatmap, payment method, add-on services and bill size.
+![Churn drivers page](powerbi/screenshots/02_churn_drivers.png)
+
+**Risk and retention**: the model's risk deciles and a call list of the 465 active customers in
+the riskiest 20%.
+![Risk and retention page](powerbi/screenshots/03_risk_and_retention.png)
+
+[`powerbi/DASHBOARD_SPEC.md`](powerbi/DASHBOARD_SPEC.md) has the data model, layout and check
+table, [`powerbi/measures.dax`](powerbi/measures.dax) the DAX measures (churn rate, revenue churn,
 churner share, lift vs average, cumulative capture by risk decile) and
 [`powerbi/theme.json`](powerbi/theme.json) the colour theme.
 

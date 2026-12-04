@@ -13,55 +13,62 @@ Save the report as `powerbi/CustomerChurn.pbix` and put one screenshot per page 
 
 ## 1. Load and model
 
-1. **Options > Current file > Regional settings > Locale for import: English (United States)**, so
-   decimals like `29.85` load as numbers.
+1. **Options > Current file > Regional settings**: set both "Locale for import" and "Default format
+   string locale" to English (United States), so decimals like `29.85` load as numbers and totals use
+   US digit grouping.
 2. **Get data > Text/CSV**: load `customers.csv` and `customer_scores.csv`.
 3. Types: `monthly_charges`, `total_charges`, `churn_probability` = Decimal number;
    `tenure_months`, `churned`, `num_addons`, `risk_decile` = Whole number; everything else Text.
 4. Relationship: `customers[customer_id]` 1 to 1 `customer_scores[customer_id]`, both directions.
 5. `customers[tenure_band]` and `monthly_charge_band` already sort correctly as text
    (`00-06 months` ... `49-72 months`). For `monthly_charge_band`, sort by a helper column if needed.
-6. Add the measures from `measures.dax` to a `_Measures` table. Format `%` measures as Percentage
+6. Open DAX query view, paste all of `measures.dax`, click Run, then "Update model: Add new measures". Format `%` measures as Percentage
    (1 decimal) and revenue measures as Currency (0 decimals).
 7. **View > Themes > Browse for themes** > `powerbi/theme.json`.
 
 ## 2. Pages
 
-Canvas 1280 x 720. Same slicer row on every page (sync slicers): `contract`, `internet_service`,
-`payment_method`, `senior_citizen`.
+Canvas 1920 x 1080 (Format page > Canvas settings > Custom). Each page has a title text box and
+uses red for "above the 26.5% average" and blue for "at or below" (bar colour: Conditional
+formatting > Field value > `Churn Colour`). KPI cards use the `(KPI)` text measures so they show
+full numbers. Screenshots of the finished pages are in `powerbi/screenshots/`.
 
 ### Page 1: Overview
 | Visual | Fields |
 |---|---|
-| 5 cards | Customers, Churned Customers, Churn Rate %, Churned Monthly Revenue, Revenue Churn % |
-| Column chart | X: contract, Y: Churn Rate % (bar colour = Churn Colour) |
+| Card (5 values) | Customers (KPI), Churned (KPI), Churn Rate %, Monthly Revenue Lost (KPI), Revenue Churn % |
+| Column chart | X: contract, Y: Churn Rate % |
 | Column chart | X: tenure_band, Y: Churn Rate % |
-| Donut or bar | Lost Revenue Share % by internet_service |
+| Column chart | X: internet_service, Y: Lost Revenue Share % |
 
 ### Page 2: Churn drivers
 | Visual | Fields |
 |---|---|
-| Matrix heatmap | Rows: contract, Columns: tenure_band, Values: Churn Rate % (background colour scale white to blue) |
-| Bar chart | Y: payment_method, X: Churn Rate % |
-| Clustered bar | Add-on services (one bar chart per add-on, or a field parameter): Churn Rate % with vs without, internet customers only |
-| Column chart | X: num_addons (filter internet_service <> "No"), Y: Churn Rate % |
+| Matrix heatmap | Rows: contract, Columns: tenure_band, Values: Churn Rate % (background gradient white to red) |
+| Column chart | X: payment_method, Y: Churn Rate % |
+| Column chart | X: online_security, Y: Churn Rate % |
+| Column chart | X: tech_support, Y: Churn Rate % |
+| Column chart | X: monthly_charge_band, Y: Churn Rate % |
 
 ### Page 3: Risk and retention
 | Visual | Fields |
 |---|---|
-| Cards | High Risk Active Customers, High Risk Active Revenue, Avg Predicted Risk % |
-| Column + line (one axis, both %) | X: risk_decile, columns: Churn Rate %, line: Cumulative Churner Capture % |
-| Table (call list) | customer_id, contract, internet_service, tenure_months, monthly_charges, churn_probability. Filters: churned = 0, risk_decile <= 2. Sorted by churn_probability descending |
+| Card (4 values) | High Risk Active (KPI), High Risk Revenue (KPI), Top 20% Churner Capture %, Avg Predicted Risk % |
+| Column chart | X: risk_decile (X-axis type Categorical), Y: Churn Rate % |
+| Table (call list) | customer_id, contract, internet_service, tenure_months, monthly_charges, churn_probability (Percentage, 1 decimal). Visual filters: churned < 1, risk_decile < 3. Sorted by churn_probability descending, totals off |
 
 ## 3. Checks (no slicers applied)
 
 | Check | Expected (from `reports/FINDINGS.md`) |
 |---|---|
-| Customers | 7,043 |
+| Total Customers | 7,043 |
 | Churned Customers | 1,869 |
 | Churn Rate % | 26.5% |
 | Churned Monthly Revenue | $139,131 |
 | Churn Rate %, contract = Month-to-month | 42.7% |
 | High Risk Active Customers | 465 |
+| High Risk Active Revenue | $38,194 |
+| Top 20% Churner Capture % | 50.5% (FINDINGS.md rounds to 51%) |
+| Avg Predicted Risk % | 26.5% |
 
 If a number differs, the usual cause is the locale (decimals read as text) or a wrong data type.
